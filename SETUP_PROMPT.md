@@ -5,7 +5,7 @@ Abre Claude Code en la Mac o el equipo Linux desde el que trabajarás y pega est
 ```text
 Configura win-bridge en este equipo para que puedas usar la terminal y las apps de mi PC con Windows.
 
-Repositorio: git@github.com:Jose-Guglielmi/win-bridge.git
+Repositorio: https://github.com/Jose-Guglielmi/win-bridge.git
 
 Sigue estos pasos en orden y detente si alguno falla:
 

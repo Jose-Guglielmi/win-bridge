@@ -4,15 +4,24 @@ Servidor MCP que permite a Claude Code, desde la Mac, usar la terminal de un PC 
 
 > Estado: las pruebas automáticas usan un `ssh` simulado. Falta validarlo en un PC con Windows real.
 
-## Configuración con Claude
+## Prompt de instalación
 
-Pega el prompt de [SETUP_PROMPT.md](SETUP_PROMPT.md) en Claude Code. La skill [win-bridge](.claude/skills/win-bridge/SKILL.md) le enseña a conectarse y a probar proyectos y apps. Se carga sola dentro de este repositorio; para usarla en otros, cópiala a `~/.claude/skills/win-bridge`.
+Pega esto en Claude Code, en la Mac desde la que trabajarás (no en Windows):
+
+```text
+Instala y configura win-bridge en este equipo para que puedas usar la terminal y las apps de mi PC con Windows.
+Clona https://github.com/Jose-Guglielmi/win-bridge.git en una carpeta permanente, salvo que ya estemos dentro del repositorio.
+Lee SETUP_PROMPT.md y sigue sus pasos en orden. Pídeme la IP y el usuario de Windows, y espera mi confirmación en los pasos que debo hacer yo.
+No aceptes la huella SSH por mí. Detente si algo falla y muéstrame el error exacto.
+```
+
+Los pasos completos están en [SETUP_PROMPT.md](SETUP_PROMPT.md). La skill [win-bridge](.claude/skills/win-bridge/SKILL.md) le enseña a conectarse y a probar proyectos y apps. Se carga sola dentro de este repositorio; para usarla en otros, cópiala a `~/.claude/skills/win-bridge`.
 
 ## Instalación manual
 
 Requisitos: Node.js 20 o posterior en la Mac, y Windows 10 1803 o posterior en la misma red local.
 
-0. En la Mac: `git clone git@github.com:Jose-Guglielmi/win-bridge.git && cd win-bridge && npm ci`
+0. En la Mac: `git clone https://github.com/Jose-Guglielmi/win-bridge.git && cd win-bridge && npm ci`
 
 1. En Windows, consulta la IP con `ipconfig` y el usuario con `$env:USERNAME`.
 2. En la Mac: `node src/cli.js setup <ip> <usuario>`. Crea la clave `~/.ssh/win-bridge_ed25519` y genera `windows-setup.ps1`.
