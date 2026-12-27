@@ -1,0 +1,20 @@
+{
+  "name": "win-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor MCP que da a Claude acceso a la terminal de un PC con Windows mediante SSH",
+  "bin": {
+    "win-bridge": "src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}
